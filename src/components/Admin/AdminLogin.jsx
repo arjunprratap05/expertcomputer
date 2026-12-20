@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiLock, FiUser, FiShield, FiEye, FiEyeOff, FiArrowRight, FiLoader, FiAlertCircle } from 'react-icons/fi';
+import { FiLock, FiUser, FiShield, FiEye, FiEyeOff, FiArrowRight, FiLoader, FiAlertCircle, FiArrowLeft } from 'react-icons/fi';
 import expertcomputerlogo from '../../assets/expertcomputerlogo.jpeg';
 
 export default function AdminLogin() {
@@ -45,6 +45,14 @@ export default function AdminLogin() {
     return (
         <div className="min-h-screen bg-[#070D1D] relative overflow-hidden flex items-center justify-center p-4 font-sans text-left selection:bg-[#F37021]/30 selection:text-orange-200">
             
+            {/* RETURN TO HOME BUTTON */}
+            <button 
+                onClick={() => navigate('/')}
+                className="absolute top-6 left-6 z-50 flex items-center gap-2 px-4 py-2.5 bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-white rounded-xl border border-slate-800 transition-all font-black uppercase text-[10px] tracking-widest shadow-lg backdrop-blur-md"
+            >
+                <FiArrowLeft size={14} /> Back to Website
+            </button>
+
             {/* AMBIENT GLOW BACKDROP */}
             <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
             <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
